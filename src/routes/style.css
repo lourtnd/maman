@@ -1,5 +1,6 @@
 @import url('https://fonts.googleapis.com/css2?family=Molle:ital@1&display=swap');
 @import url('https://fonts.googleapis.com/css2?family=Spicy+Rice&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Acme&family=Spicy+Rice&display=swap');
 
 html, body {
   margin: 0;
@@ -32,8 +33,15 @@ main.page-red::before {
   background-image: url('/images/background-red.png');
 }
 
+.acme-regular {
+  font-family: "Acme", sans-serif;
+  font-weight: 400;
+  font-style: normal;
+}
+
+
 .changa-one-regular {
-  font-family: "Spicy Rice", serif;
+  font-family: "Acme", sans-serif;
   font-weight: 400;
   font-style: normal;
   }
@@ -45,7 +53,7 @@ main.page-red::before {
   }
 
   * {
-    font-family: "Spicy Rice", serif;
+    font-family: "Acme", sans-serif;
     color: #861A11;
   }
 
@@ -347,4 +355,100 @@ table .form-check-input:checked {
   font-size: 14px;
   font-weight: normal;
   overflow-wrap: anywhere;
+}
+
+.date-ajout {
+    font-size: 0.75rem;
+    opacity: 0.65;
+    text-align: right;
+    margin-top: 10px;
+    margin-bottom: 0;
+}
+
+.filters {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    gap: 15px;
+    margin-bottom: 25px;
+}
+
+.filter-item {
+    flex: 1;
+    min-width: 130px;
+}
+
+.filter-item label {
+    color: #F9EED4;
+    font-weight: 500;
+    margin-bottom: 5px;
+}
+
+.filter-item .form-select {
+    background-color: #F9EED4;
+    color: #861A11;
+    border: none;
+    border-radius: 8px;
+}
+
+.filter-item .form-select:focus {
+    box-shadow: none;
+    outline: 2px solid #F9EED4;
+}
+
+.filter-actions {
+    display: flex;
+    align-items: center;
+    margin-bottom: 0;
+}
+
+.reset-button {
+    background-color: transparent;
+    color: #F9EED4;
+    border: 1px solid #F9EED4;
+    border-radius: 8px;
+    height: 38px;
+    width: 38px;
+    padding: 0;
+    cursor: pointer;
+}
+
+.reset-button i {
+    color: inherit;
+    font-size: 1.2rem;
+}
+
+.reset-button:hover {
+    background-color: #F9EED4;
+    color: #861A11;
+}
+
+.media-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 15px;
+}
+
+.date-ajout {
+    font-size: 0.75rem;
+    opacity: 0.65;
+    margin: 0;
+}
+
+.delete-button {
+    background: transparent;
+    color: #861A11;
+    border: 1px solid #861A11;
+    border-radius: 6px;
+    width: 32px;
+    height: 32px;
+    cursor: pointer;
+    transition: background-color 0.2s ease,
+                color 0.2s ease;
+}
+
+.delete-button:hover {
+    background-color: #861A11;
+    color: #F9EED4;
 }

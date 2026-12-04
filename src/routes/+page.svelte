@@ -7,6 +7,27 @@
 
   let activeTab = $state('Form');
   let { data } = $props();
+
+  let filterType = $state('all');
+  let filterSeen = $state('all');
+  let sortDate = $state('desc');
+
+  let filteredMedia = $derived(
+    data.media
+        .filter(media =>
+            filterType === 'all' ||
+            Number(media.type) === Number(filterType)
+        )
+        .filter(media =>
+            filterSeen === 'all' ||
+            Number(media.seen) === Number(filterSeen)
+        )
+        .sort((a, b) =>
+            sortDate === 'desc'
+                ? new Date(b.created_at).getTime() - new Date(a.created_at).getTime()
+                : new Date(a.created_at).getTime() - new Date(b.created_at).getTime()
+        )
+  );
 </script>
 
 <main class:page-red={activeTab === 'Tableau'}>

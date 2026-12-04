@@ -83,5 +83,26 @@ export const actions = {
     }
 
     return { success: true };
-  }
+  },
+
+  deleteMedia: async ({ request }) => {
+      const formData = await request.formData();
+      const id = Number(formData.get('id'));
+
+      if (!Number.isInteger(id) || id <= 0) {
+          return fail(400, { error: 'Identifiant invalide' });
+      }
+
+      const { error } = await supabase
+          .from('media')
+          .delete()
+          .eq('id', id);
+
+      if (error) {
+          console.error(error);
+          return fail(500, { error: error.message });
+      }
+
+      return { success: true };
+  },
 };
